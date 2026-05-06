@@ -1,33 +1,33 @@
-# API Reference
+# Référence API
 
-Complete reference for all exported functions of the `fizzbuzz` TypeScript library.
+Référence complète de toutes les fonctions exportées de la bibliothèque TypeScript `fizzbuzz`.
 
 ---
 
-## Table of Contents
+## Table des matières
 
-- [Overview](#overview)
+- [Vue d'ensemble](#vue-densemble)
 - [Installation](#installation)
-- [Function: `classify`](#function-classify)
-- [Function: `fizz`](#function-fizz)
-- [Function: `buzz`](#function-buzz)
-- [Function: `fizzBuzz`](#function-fizzbuzz)
-- [Function: `noFizzNoBuzz`](#function-nofizznobuzz)
-- [Type Summary](#type-summary)
+- [Fonction : `classify`](#fonction--classify)
+- [Fonction : `fizz`](#fonction--fizz)
+- [Fonction : `buzz`](#fonction--buzz)
+- [Fonction : `fizzBuzz`](#fonction--fizzbuzz)
+- [Fonction : `noFizzNoBuzz`](#fonction--nofizznobuzz)
+- [Récapitulatif des types](#récapitulatif-des-types)
 
 ---
 
-## Overview
+## Vue d'ensemble
 
-All functions are pure: they accept a single `number` and return a `string`. There are no side effects, no shared state, and no external dependencies.
+Toutes les fonctions sont pures : elles acceptent un `number` et retournent une `string`. Il n'y a aucun effet de bord, aucun état partagé et aucune dépendance externe.
 
-**Import (TypeScript):**
+**Import (TypeScript) :**
 
 ```typescript
 import { classify, fizz, buzz, fizzBuzz, noFizzNoBuzz } from './src/index'
 ```
 
-**Require (compiled JavaScript):**
+**Require (JavaScript compilé) :**
 
 ```javascript
 const { classify, fizz, buzz, fizzBuzz, noFizzNoBuzz } = require('./dist/index')
@@ -35,11 +35,11 @@ const { classify, fizz, buzz, fizzBuzz, noFizzNoBuzz } = require('./dist/index')
 
 ---
 
-## Function: `classify`
+## Fonction : `classify`
 
-**Source:** `src/classify.ts`
+**Source :** `src/classify.ts`
 
-The main entry point. Applies all four rules in strict priority order and returns exactly one result for any integer.
+Point d'entrée principal. Applique les quatre règles dans un ordre de priorité strict et retourne exactement un résultat pour tout entier.
 
 ### Signature
 
@@ -47,52 +47,52 @@ The main entry point. Applies all four rules in strict priority order and return
 function classify(n: number): string
 ```
 
-### Parameters
+### Paramètres
 
-| Parameter | Type | Description |
+| Paramètre | Type | Description |
 |-----------|------|-------------|
-| `n` | `number` | The integer to classify |
+| `n` | `number` | L'entier à classifier |
 
-### Returns
+### Retour
 
-`string` — one of `"FizzBuzz"`, `"Fizz"`, `"Buzz"`, or the number converted to a string.
+`string` — l'une des valeurs `"FizzBuzz"`, `"Fizz"`, `"Buzz"`, ou le nombre converti en chaîne.
 
-### Priority Order
+### Ordre de priorité
 
-| Priority | Condition | Return value |
-|----------|-----------|--------------|
-| 1 (highest) | `n % 3 === 0 && n % 5 === 0` | `"FizzBuzz"` |
+| Priorité | Condition | Valeur retournée |
+|----------|-----------|------------------|
+| 1 (la plus haute) | `n % 3 === 0 && n % 5 === 0` | `"FizzBuzz"` |
 | 2 | `n % 3 === 0` | `"Fizz"` |
 | 3 | `n % 5 === 0` | `"Buzz"` |
-| 4 (lowest) | always (fallback) | `String(n)` |
+| 4 (la plus basse) | toujours (repli) | `String(n)` |
 
-### Examples
+### Exemples
 
 ```typescript
-classify(15)   // "FizzBuzz"  — divisible by both 3 and 5
-classify(9)    // "Fizz"      — divisible by 3 only
-classify(10)   // "Buzz"      — divisible by 5 only
-classify(7)    // "7"         — neither
-classify(0)    // "FizzBuzz"  — 0 is divisible by any non-zero integer
+classify(15)   // "FizzBuzz"  — divisible par 3 et par 5
+classify(9)    // "Fizz"      — divisible par 3 uniquement
+classify(10)   // "Buzz"      — divisible par 5 uniquement
+classify(7)    // "7"         — ni l'un ni l'autre
+classify(0)    // "FizzBuzz"  — 0 est divisible par tout entier non nul
 classify(-15)  // "FizzBuzz"
 classify(-9)   // "Fizz"
 classify(-10)  // "Buzz"
 classify(-7)   // "-7"
 ```
 
-### Behaviour Notes
+### Notes de comportement
 
-- Uses short-circuit evaluation: the first matching rule wins and no further checks are performed.
-- `0` satisfies both `n % 3 === 0` and `n % 5 === 0`, so it returns `"FizzBuzz"`.
-- Negative integers follow the same divisibility rules as positive integers in JavaScript (e.g. `-15 % 3 === 0`).
+- Utilise l'évaluation en court-circuit : la première règle correspondante l'emporte et aucune vérification supplémentaire n'est effectuée.
+- `0` satisfait à la fois `n % 3 === 0` et `n % 5 === 0`, il retourne donc `"FizzBuzz"`.
+- Les entiers négatifs suivent les mêmes règles de divisibilité que les entiers positifs en JavaScript (ex. `-15 % 3 === 0`).
 
 ---
 
-## Function: `fizz`
+## Fonction : `fizz`
 
-**Source:** `src/fizz.ts`
+**Source :** `src/fizz.ts`
 
-Implements the Fizz rule in isolation. Returns `"Fizz"` when `n` is divisible by 3, otherwise returns `n` as a string.
+Implémente la règle Fizz de manière isolée. Retourne `"Fizz"` quand `n` est divisible par 3, sinon retourne `n` en tant que chaîne.
 
 ### Signature
 
@@ -100,17 +100,17 @@ Implements the Fizz rule in isolation. Returns `"Fizz"` when `n` is divisible by
 function fizz(n: number): string
 ```
 
-### Parameters
+### Paramètres
 
-| Parameter | Type | Description |
+| Paramètre | Type | Description |
 |-----------|------|-------------|
-| `n` | `number` | The integer to evaluate |
+| `n` | `number` | L'entier à évaluer |
 
-### Returns
+### Retour
 
-`string` — `"Fizz"` if `n % 3 === 0`, otherwise `String(n)`.
+`string` — `"Fizz"` si `n % 3 === 0`, sinon `String(n)`.
 
-### Examples
+### Exemples
 
 ```typescript
 fizz(3)    // "Fizz"
@@ -123,18 +123,18 @@ fizz(-3)   // "Fizz"
 fizz(-1)   // "-1"
 ```
 
-### Behaviour Notes
+### Notes de comportement
 
-- Does **not** check for divisibility by 5. When called directly, `fizz(15)` returns `"Fizz"`, not `"FizzBuzz"`. Use `classify` for full rule composition.
-- The divisor is the named constant `FIZZ_DIVISOR = 3` (module-private).
+- Ne vérifie **pas** la divisibilité par 5. Appelée directement, `fizz(15)` retourne `"Fizz"` et non `"FizzBuzz"`. Utilisez `classify` pour la composition complète des règles.
+- Le diviseur est la constante nommée `FIZZ_DIVISOR = 3` (privée au module).
 
 ---
 
-## Function: `buzz`
+## Fonction : `buzz`
 
-**Source:** `src/buzz.ts`
+**Source :** `src/buzz.ts`
 
-Implements the Buzz rule in isolation. Returns `"Buzz"` when `n` is divisible by 5, otherwise returns `n` as a string.
+Implémente la règle Buzz de manière isolée. Retourne `"Buzz"` quand `n` est divisible par 5, sinon retourne `n` en tant que chaîne.
 
 ### Signature
 
@@ -142,17 +142,17 @@ Implements the Buzz rule in isolation. Returns `"Buzz"` when `n` is divisible by
 function buzz(n: number): string
 ```
 
-### Parameters
+### Paramètres
 
-| Parameter | Type | Description |
+| Paramètre | Type | Description |
 |-----------|------|-------------|
-| `n` | `number` | The integer to evaluate |
+| `n` | `number` | L'entier à évaluer |
 
-### Returns
+### Retour
 
-`string` — `"Buzz"` if `n % 5 === 0`, otherwise `String(n)`.
+`string` — `"Buzz"` si `n % 5 === 0`, sinon `String(n)`.
 
-### Examples
+### Exemples
 
 ```typescript
 buzz(5)    // "Buzz"
@@ -165,18 +165,18 @@ buzz(-5)   // "Buzz"
 buzz(-1)   // "-1"
 ```
 
-### Behaviour Notes
+### Notes de comportement
 
-- Does **not** check for divisibility by 3. When called directly, `buzz(15)` returns `"Buzz"`, not `"FizzBuzz"`. Use `classify` for full rule composition.
-- The divisor is the named constant `BUZZ_DIVISOR = 5` (module-private).
+- Ne vérifie **pas** la divisibilité par 3. Appelée directement, `buzz(15)` retourne `"Buzz"` et non `"FizzBuzz"`. Utilisez `classify` pour la composition complète des règles.
+- Le diviseur est la constante nommée `BUZZ_DIVISOR = 5` (privée au module).
 
 ---
 
-## Function: `fizzBuzz`
+## Fonction : `fizzBuzz`
 
-**Source:** `src/fizzBuzz.ts`
+**Source :** `src/fizzBuzz.ts`
 
-Implements the combined FizzBuzz rule in isolation. Returns `"FizzBuzz"` when `n` is divisible by both 3 and 5, otherwise returns `n` as a string.
+Implémente la règle FizzBuzz combinée de manière isolée. Retourne `"FizzBuzz"` quand `n` est divisible par 3 et par 5, sinon retourne `n` en tant que chaîne.
 
 ### Signature
 
@@ -184,40 +184,40 @@ Implements the combined FizzBuzz rule in isolation. Returns `"FizzBuzz"` when `n
 function fizzBuzz(n: number): string
 ```
 
-### Parameters
+### Paramètres
 
-| Parameter | Type | Description |
+| Paramètre | Type | Description |
 |-----------|------|-------------|
-| `n` | `number` | The integer to evaluate |
+| `n` | `number` | L'entier à évaluer |
 
-### Returns
+### Retour
 
-`string` — `"FizzBuzz"` if `n % 3 === 0 && n % 5 === 0`, otherwise `String(n)`.
+`string` — `"FizzBuzz"` si `n % 3 === 0 && n % 5 === 0`, sinon `String(n)`.
 
-### Examples
+### Exemples
 
 ```typescript
 fizzBuzz(15)   // "FizzBuzz"
 fizzBuzz(30)   // "FizzBuzz"
 fizzBuzz(0)    // "FizzBuzz"
 fizzBuzz(-15)  // "FizzBuzz"
-fizzBuzz(3)    // "3"   — divisible by 3 only → no match
-fizzBuzz(5)    // "5"   — divisible by 5 only → no match
-fizzBuzz(7)    // "7"   — neither → no match
+fizzBuzz(3)    // "3"   — divisible par 3 uniquement → pas de correspondance
+fizzBuzz(5)    // "5"   — divisible par 5 uniquement → pas de correspondance
+fizzBuzz(7)    // "7"   — ni l'un ni l'autre → pas de correspondance
 ```
 
-### Behaviour Notes
+### Notes de comportement
 
-- Returns the passthrough string (`String(n)`) for numbers divisible by only one of 3 or 5.
-- Within `classify`, this function is called only after the guard condition `n % 3 === 0 && n % 5 === 0` has already been verified, so the redundant check inside `fizzBuzz` is effectively a no-op at runtime.
+- Retourne la chaîne de repli (`String(n)`) pour les nombres divisibles par un seul des deux diviseurs.
+- Dans `classify`, cette fonction n'est appelée qu'après que la condition de garde `n % 3 === 0 && n % 5 === 0` a déjà été vérifiée ; la vérification redondante à l'intérieur de `fizzBuzz` est donc sans effet à l'exécution.
 
 ---
 
-## Function: `noFizzNoBuzz`
+## Fonction : `noFizzNoBuzz`
 
-**Source:** `src/noFizzNoBuzz.ts`
+**Source :** `src/noFizzNoBuzz.ts`
 
-The fallback rule. Unconditionally converts `n` to its string representation. No divisibility check is performed.
+La règle de repli. Convertit `n` en sa représentation textuelle de manière inconditionnelle. Aucune vérification de divisibilité n'est effectuée.
 
 ### Signature
 
@@ -225,17 +225,17 @@ The fallback rule. Unconditionally converts `n` to its string representation. No
 function noFizzNoBuzz(n: number): string
 ```
 
-### Parameters
+### Paramètres
 
-| Parameter | Type | Description |
+| Paramètre | Type | Description |
 |-----------|------|-------------|
-| `n` | `number` | The integer to convert |
+| `n` | `number` | L'entier à convertir |
 
-### Returns
+### Retour
 
-`string` — `String(n)` for every input.
+`string` — `String(n)` pour toute entrée.
 
-### Examples
+### Exemples
 
 ```typescript
 noFizzNoBuzz(1)    // "1"
@@ -246,21 +246,21 @@ noFizzNoBuzz(-1)   // "-1"
 noFizzNoBuzz(-4)   // "-4"
 ```
 
-### Behaviour Notes
+### Notes de comportement
 
-- This function has no condition. The guard responsibility belongs to the orchestrator (`classify`), which calls `noFizzNoBuzz` only when no other rule matches.
-- Calling `noFizzNoBuzz(15)` directly returns `"15"`, not `"FizzBuzz"`.
+- Cette fonction ne contient aucune condition. La responsabilité de la garde appartient à l'orchestrateur (`classify`), qui n'appelle `noFizzNoBuzz` que si aucune autre règle ne correspond.
+- Appeler `noFizzNoBuzz(15)` directement retourne `"15"`, pas `"FizzBuzz"`.
 
 ---
 
-## Type Summary
+## Récapitulatif des types
 
-| Function | Parameter | Return type | Condition |
-|----------|-----------|-------------|-----------|
-| `classify` | `number` | `string` | Delegates to the first matching rule |
-| `fizz` | `number` | `string` | `"Fizz"` if `n % 3 === 0` |
-| `buzz` | `number` | `string` | `"Buzz"` if `n % 5 === 0` |
-| `fizzBuzz` | `number` | `string` | `"FizzBuzz"` if `n % 3 === 0 && n % 5 === 0` |
-| `noFizzNoBuzz` | `number` | `string` | Always `String(n)` |
+| Fonction | Paramètre | Type de retour | Condition |
+|----------|-----------|----------------|-----------|
+| `classify` | `number` | `string` | Délègue à la première règle correspondante |
+| `fizz` | `number` | `string` | `"Fizz"` si `n % 3 === 0` |
+| `buzz` | `number` | `string` | `"Buzz"` si `n % 5 === 0` |
+| `fizzBuzz` | `number` | `string` | `"FizzBuzz"` si `n % 3 === 0 && n % 5 === 0` |
+| `noFizzNoBuzz` | `number` | `string` | Toujours `String(n)` |
 
-All functions are exported from `src/index.ts` as named exports.
+Toutes les fonctions sont exportées depuis `src/index.ts` en tant qu'exports nommés.

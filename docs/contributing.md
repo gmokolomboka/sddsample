@@ -1,36 +1,36 @@
-# Contributing Guide
+# Guide de contribution
 
-This document covers everything needed to develop, test, and extend the FizzBuzz TypeScript library.
-
----
-
-## Table of Contents
-
-- [Prerequisites](#prerequisites)
-- [Setup](#setup)
-- [Project Layout](#project-layout)
-- [Development Workflow](#development-workflow)
-- [Running Tests](#running-tests)
-- [Building](#building)
-- [Adding a New Rule](#adding-a-new-rule)
-- [Coding Conventions](#coding-conventions)
-- [Spec-Driven Workflow](#spec-driven-workflow)
-- [Commit Conventions](#commit-conventions)
+Ce document couvre tout ce qui est nécessaire pour développer, tester et étendre la bibliothèque TypeScript FizzBuzz.
 
 ---
 
-## Prerequisites
+## Table des matières
 
-| Tool | Version |
-|------|---------|
+- [Prérequis](#prérequis)
+- [Installation](#installation)
+- [Structure du projet](#structure-du-projet)
+- [Workflow de développement](#workflow-de-développement)
+- [Exécuter les tests](#exécuter-les-tests)
+- [Compiler le projet](#compiler-le-projet)
+- [Ajouter une nouvelle règle](#ajouter-une-nouvelle-règle)
+- [Conventions de code](#conventions-de-code)
+- [Workflow spec-driven](#workflow-spec-driven)
+- [Conventions de commit](#conventions-de-commit)
+
+---
+
+## Prérequis
+
+| Outil | Version |
+|-------|---------|
 | Node.js | LTS (≥ 18) |
-| npm | bundled with Node.js |
-| TypeScript | ≥ 5.0 (installed as dev dependency) |
-| Git | any recent version |
+| npm | inclus avec Node.js |
+| TypeScript | ≥ 5.0 (installé en dépendance de développement) |
+| Git | toute version récente |
 
 ---
 
-## Setup
+## Installation
 
 ```bash
 git clone https://github.com/gmokolomboka/sddsample.git
@@ -38,63 +38,63 @@ cd sddsample
 npm install
 ```
 
-Verify the environment:
+Vérifier l'environnement :
 
 ```bash
-npm test        # all 54 tests should pass
-npm run build   # should produce dist/ without errors
+npm test        # les 54 tests doivent passer
+npm run build   # doit produire dist/ sans erreur
 ```
 
 ---
 
-## Project Layout
+## Structure du projet
 
 ```
 sddsample/
-├── src/                  TypeScript source modules
-├── tests/                Jest unit test suites
-├── dist/                 Compiled JavaScript output (generated, not committed)
-├── docs/                 Project documentation
+├── src/                  Modules sources TypeScript
+├── tests/                Suites de tests unitaires Jest
+├── dist/                 Sortie JavaScript compilée (générée, non versionnée)
+├── docs/                 Documentation du projet
 ├── .claude/
-│   ├── specs/            Feature specifications (requirements, design, tasks)
-│   ├── steering/         Persistent project context
-│   ├── agents/           Claude Code validation agents
-│   ├── commands/         Slash commands for the spec workflow
-│   └── templates/        Document templates
+│   ├── specs/            Spécifications des fonctionnalités (exigences, conception, tâches)
+│   ├── steering/         Contexte persistant du projet
+│   ├── agents/           Agents de validation Claude Code
+│   ├── commands/         Commandes slash pour le workflow spec-driven
+│   └── templates/        Modèles de documents
 ├── package.json
 ├── tsconfig.json
 ├── jest.config.ts
-└── fbSample.js           Quick smoke-test script (compiled JS)
+└── fbSample.js           Script de smoke-test rapide (JS compilé)
 ```
 
 ---
 
-## Development Workflow
+## Workflow de développement
 
-The recommended workflow for any new feature or rule follows the **spec-driven development** process:
+Le workflow recommandé pour toute nouvelle fonctionnalité ou règle suit le processus de **développement piloté par les spécifications** :
 
-1. **Create a spec** with `/spec-create` — write requirements, design, and task breakdown before touching code.
-2. **Implement the tasks** with `/spec-execute` — the spec executor implements each task atomically.
-3. **Validate** with `/spec-status` — confirm all tasks are complete.
+1. **Créer une spec** avec `/spec-create` — rédiger les exigences, la conception et la liste des tâches avant de toucher au code.
+2. **Implémenter les tâches** avec `/spec-execute` — l'exécuteur de spec implémente chaque tâche de manière atomique.
+3. **Valider** avec `/spec-status` — confirmer que toutes les tâches sont terminées.
 
-For a bug fix:
+Pour une correction de bug :
 
-1. **Create a bug report** with `/bug-create`.
-2. **Analyse the root cause** with `/bug-analyze`.
-3. **Fix** with `/bug-fix`.
-4. **Verify** with `/bug-verify`.
+1. **Créer un rapport de bug** avec `/bug-create`.
+2. **Analyser la cause racine** avec `/bug-analyze`.
+3. **Corriger** avec `/bug-fix`.
+4. **Vérifier** avec `/bug-verify`.
 
-You may also work without the spec workflow for trivial changes, but spec-driven development is the convention for anything non-trivial.
+Il est possible de travailler sans le workflow spec-driven pour les modifications triviales, mais le développement piloté par les spécifications est la convention pour tout ce qui est non trivial.
 
 ---
 
-## Running Tests
+## Exécuter les tests
 
 ```bash
 npm test
 ```
 
-Runs all 54 tests with Jest + ts-jest. Output example:
+Exécute les 54 tests avec Jest + ts-jest. Exemple de sortie :
 
 ```
 Test Suites: 5 passed, 5 total
@@ -103,19 +103,19 @@ Snapshots:   0 total
 Time:        ~2s
 ```
 
-To run a single test file:
+Exécuter un seul fichier de test :
 
 ```bash
 npx jest tests/classify.test.ts
 ```
 
-To run tests in watch mode:
+Exécuter les tests en mode watch :
 
 ```bash
 npx jest --watch
 ```
 
-To see coverage:
+Afficher la couverture :
 
 ```bash
 npx jest --coverage
@@ -123,21 +123,21 @@ npx jest --coverage
 
 ---
 
-## Building
+## Compiler le projet
 
 ```bash
 npm run build
 ```
 
-Compiles `src/*.ts` → `dist/*.js` using `tsc`. The `dist/` directory is not committed to the repository.
+Compile `src/*.ts` → `dist/*.js` avec `tsc`. Le répertoire `dist/` n'est pas versionné dans le dépôt.
 
-To clean the output before rebuilding:
+Nettoyer la sortie avant de recompiler :
 
 ```bash
 rm -rf dist && npm run build
 ```
 
-To verify the compiled output manually:
+Vérifier la sortie compilée manuellement :
 
 ```bash
 node fbSample.js
@@ -149,22 +149,22 @@ node fbSample.js
 
 ---
 
-## Adding a New Rule
+## Ajouter une nouvelle règle
 
-Follow these steps to add a new classification rule (e.g. a `Bazz` rule for multiples of 7):
+Voici les étapes pour ajouter une nouvelle règle de classification (ex. une règle `Bazz` pour les multiples de 7) :
 
-### 1. Create the leaf module
+### 1. Créer le module feuille
 
-`src/bazz.ts`:
+`src/bazz.ts` :
 
 ```typescript
 const BAZZ_DIVISOR = 7;
 
 /**
- * Returns "Bazz" for integers divisible by 7, otherwise returns String(n).
+ * Retourne "Bazz" pour les entiers divisibles par 7, sinon retourne String(n).
  *
- * @param n - The integer to evaluate
- * @returns "Bazz" if n is divisible by 7, otherwise the string representation of n
+ * @param n - L'entier à évaluer
+ * @returns "Bazz" si n est divisible par 7, sinon la représentation textuelle de n
  */
 export function bazz(n: number): string {
   if (n % BAZZ_DIVISOR === 0) {
@@ -174,142 +174,142 @@ export function bazz(n: number): string {
 }
 ```
 
-### 2. Add unit tests
+### 2. Ajouter les tests unitaires
 
-`tests/bazz.test.ts`:
+`tests/bazz.test.ts` :
 
 ```typescript
 import { bazz } from '../src/bazz';
 
 describe('bazz', () => {
-  describe('returns "Bazz" for multiples of 7', () => {
-    it('returns "Bazz" for 7',  () => expect(bazz(7)).toBe('Bazz'));
-    it('returns "Bazz" for 14', () => expect(bazz(14)).toBe('Bazz'));
-    it('returns "Bazz" for 0',  () => expect(bazz(0)).toBe('Bazz'));
+  describe('retourne "Bazz" pour les multiples de 7', () => {
+    it('retourne "Bazz" pour 7',  () => expect(bazz(7)).toBe('Bazz'));
+    it('retourne "Bazz" pour 14', () => expect(bazz(14)).toBe('Bazz'));
+    it('retourne "Bazz" pour 0',  () => expect(bazz(0)).toBe('Bazz'));
   });
 
-  describe('returns the number as a string for non-multiples of 7', () => {
-    it('returns "1" for 1',  () => expect(bazz(1)).toBe('1'));
-    it('returns "2" for 2',  () => expect(bazz(2)).toBe('2'));
+  describe('retourne le nombre en chaîne pour les non-multiples de 7', () => {
+    it('retourne "1" pour 1',  () => expect(bazz(1)).toBe('1'));
+    it('retourne "2" pour 2',  () => expect(bazz(2)).toBe('2'));
   });
 });
 ```
 
-### 3. Register the export in the barrel
+### 3. Enregistrer l'export dans le barrel
 
-`src/index.ts`:
+`src/index.ts` :
 
 ```typescript
 export { bazz } from './bazz';
 ```
 
-### 4. Integrate into the orchestrator (if needed)
+### 4. Intégrer dans l'orchestrateur (si nécessaire)
 
-Update `src/classify.ts` to add the new rule at the appropriate priority level. Adjust existing priority comments accordingly.
+Mettre à jour `src/classify.ts` pour ajouter la nouvelle règle au niveau de priorité approprié. Ajuster les commentaires de priorité existants en conséquence.
 
-### 5. Run the full test suite
+### 5. Exécuter la suite de tests complète
 
 ```bash
 npm test
 ```
 
-All existing tests must continue to pass.
+Tous les tests existants doivent continuer à passer.
 
 ---
 
-## Coding Conventions
+## Conventions de code
 
-### File naming
+### Nommage des fichiers
 
-| Artefact | Convention | Example |
+| Artefact | Convention | Exemple |
 |----------|------------|---------|
-| Source module | camelCase | `noFizzNoBuzz.ts` |
-| Test file | `[name].test.ts` | `noFizzNoBuzz.test.ts` |
-| Spec directory | kebab-case | `no-fizz-no-buzz/` |
+| Module source | camelCase | `noFizzNoBuzz.ts` |
+| Fichier de test | `[nom].test.ts` | `noFizzNoBuzz.test.ts` |
+| Répertoire de spec | kebab-case | `no-fizz-no-buzz/` |
 | Documentation | kebab-case | `contributing.md` |
 
-### Code style
+### Style de code
 
-| Rule | Value |
-|------|-------|
-| Identifiers | camelCase for functions and variables |
-| Constants | `UPPER_SNAKE_CASE` |
+| Règle | Valeur |
+|-------|--------|
+| Identifiants | camelCase pour les fonctions et variables |
+| Constantes | `UPPER_SNAKE_CASE` |
 | Types / Interfaces | PascalCase |
-| Max file size | ~50 lines |
-| Max function size | ~10 lines |
-| Max nesting depth | 2 levels |
+| Taille maximale d'un fichier | ~50 lignes |
+| Taille maximale d'une fonction | ~10 lignes |
+| Profondeur d'imbrication maximale | 2 niveaux |
 
-### Function structure
+### Structure d'une fonction
 
-Each source file follows this pattern:
+Chaque fichier source suit ce pattern :
 
 ```typescript
-// 1. Named constants (if any)
+// 1. Constantes nommées (le cas échéant)
 const SOME_DIVISOR = n;
 
-// 2. JSDoc comment
+// 2. Commentaire JSDoc
 /**
- * One-line summary.
+ * Résumé en une ligne.
  *
  * @param n - description
  * @returns description
  */
-// 3. Exported function
-export function myRule(n: number): string {
-  // implementation
+// 3. Fonction exportée
+export function maRegle(n: number): string {
+  // implémentation
 }
 ```
 
-### Import order
+### Ordre des imports
 
-1. Node.js built-in modules
-2. External (npm) packages
-3. Internal project modules (absolute)
-4. Relative imports
+1. Modules intégrés Node.js
+2. Paquets externes (npm)
+3. Modules internes du projet (chemin absolu)
+4. Imports relatifs
 
 ### Tests
 
-- One `describe` block per function.
-- Nested `describe` blocks group related acceptance criteria.
-- One `it` per acceptance criterion.
-- Use `toBe` for string equality assertions.
+- Un bloc `describe` par fonction.
+- Des blocs `describe` imbriqués regroupent les critères d'acceptation liés.
+- Un `it` par critère d'acceptation.
+- Utiliser `toBe` pour les assertions d'égalité sur les chaînes.
 
 ---
 
-## Spec-Driven Workflow
+## Workflow spec-driven
 
-Each feature in this project has a corresponding spec directory under `.claude/specs/` containing three documents:
+Chaque fonctionnalité de ce projet dispose d'un répertoire de spec correspondant sous `.claude/specs/` contenant trois documents :
 
-| Document | Purpose |
-|----------|---------|
-| `requirements.md` | User stories and acceptance criteria (EARS format) |
-| `design.md` | Architecture, interfaces, and test strategy |
-| `tasks.md` | Atomic, executable implementation steps |
+| Document | Rôle |
+|----------|------|
+| `requirements.md` | User stories et critères d'acceptation (format EARS) |
+| `design.md` | Architecture, interfaces et stratégie de test |
+| `tasks.md` | Étapes d'implémentation atomiques et exécutables |
 
-The spec must be written and validated before implementation begins. Use the Claude Code slash commands to manage the workflow:
+La spec doit être rédigée et validée avant le début de l'implémentation. Utilisez les commandes slash de Claude Code pour gérer le workflow :
 
-| Command | Action |
+| Commande | Action |
 |---------|--------|
-| `/spec-create` | Start a new feature spec |
-| `/spec-list` | List all specs and their status |
-| `/spec-execute` | Implement the tasks for a spec |
-| `/spec-status` | Check completion status |
-| `/bug-create` | Document a new bug |
-| `/bug-analyze` | Analyse root cause |
-| `/bug-fix` | Implement the fix |
-| `/bug-verify` | Confirm the fix |
+| `/spec-create` | Démarrer une nouvelle spec de fonctionnalité |
+| `/spec-list` | Lister toutes les specs et leur statut |
+| `/spec-execute` | Implémenter les tâches d'une spec |
+| `/spec-status` | Vérifier l'état d'avancement |
+| `/bug-create` | Documenter un nouveau bug |
+| `/bug-analyze` | Analyser la cause racine |
+| `/bug-fix` | Implémenter la correction |
+| `/bug-verify` | Confirmer la correction |
 
 ---
 
-## Commit Conventions
+## Conventions de commit
 
-Commit messages follow a short imperative summary:
+Les messages de commit suivent un résumé court à l'impératif :
 
 ```
-<verb in imperative> <what changed>
+<verbe à l'impératif> <ce qui a changé>
 ```
 
-Examples:
+Exemples :
 
 ```
 Add bazz rule for multiples of 7
@@ -317,6 +317,6 @@ Fix off-by-one in classify priority order
 Update tests to cover negative multiples
 ```
 
-- No trailing period.
-- Keep the subject line under 72 characters.
-- Use the body (separated by a blank line) to explain *why*, not *what*, for non-trivial changes.
+- Pas de point final.
+- Garder la ligne de sujet sous 72 caractères.
+- Utiliser le corps du message (séparé par une ligne vide) pour expliquer le *pourquoi*, pas le *quoi*, pour les modifications non triviales.

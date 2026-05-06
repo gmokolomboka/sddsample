@@ -1,65 +1,65 @@
 # Architecture
 
-This document describes the design decisions, module structure, and architectural patterns of the FizzBuzz TypeScript library.
+Ce document décrit les décisions de conception, la structure des modules et les patterns architecturaux de la bibliothèque TypeScript FizzBuzz.
 
 ---
 
-## Table of Contents
+## Table des matières
 
-- [Design Goals](#design-goals)
-- [Module Structure](#module-structure)
-- [Dependency Graph](#dependency-graph)
-- [Classification Flow](#classification-flow)
-- [Pure Functional Pattern](#pure-functional-pattern)
-- [Priority & Short-Circuit Evaluation](#priority--short-circuit-evaluation)
-- [Barrel Export Pattern](#barrel-export-pattern)
-- [Test Architecture](#test-architecture)
-- [Build Pipeline](#build-pipeline)
-- [Constraints](#constraints)
-
----
-
-## Design Goals
-
-1. **One responsibility per module** — each file implements exactly one rule.
-2. **No cross-rule dependencies in leaf modules** — `fizz`, `buzz`, `fizzBuzz`, and `noFizzNoBuzz` are independent of each other.
-3. **Determinism** — identical inputs always produce identical outputs.
-4. **Zero runtime dependencies** — the library ships with no third-party runtime packages.
-5. **Full spec traceability** — every function maps to a spec in `.claude/specs/`.
+- [Objectifs de conception](#objectifs-de-conception)
+- [Structure des modules](#structure-des-modules)
+- [Graphe de dépendances](#graphe-de-dépendances)
+- [Flux de classification](#flux-de-classification)
+- [Pattern fonctionnel pur](#pattern-fonctionnel-pur)
+- [Priorité et évaluation en court-circuit](#priorité-et-évaluation-en-court-circuit)
+- [Pattern barrel export](#pattern-barrel-export)
+- [Architecture des tests](#architecture-des-tests)
+- [Pipeline de build](#pipeline-de-build)
+- [Contraintes](#contraintes)
 
 ---
 
-## Module Structure
+## Objectifs de conception
+
+1. **Une responsabilité par module** — chaque fichier implémente exactement une règle.
+2. **Pas de dépendances croisées dans les modules feuilles** — `fizz`, `buzz`, `fizzBuzz` et `noFizzNoBuzz` sont indépendants les uns des autres.
+3. **Déterminisme** — des entrées identiques produisent toujours des sorties identiques.
+4. **Zéro dépendance d'exécution** — la bibliothèque ne livre aucun paquet tiers à l'exécution.
+5. **Traçabilité complète spec → code** — chaque fonction correspond à une spec dans `.claude/specs/`.
+
+---
+
+## Structure des modules
 
 ```
 src/
-├── fizz.ts          Leaf rule — divisibility by 3
-├── buzz.ts          Leaf rule — divisibility by 5
-├── fizzBuzz.ts      Leaf rule — divisibility by both 3 and 5
-├── noFizzNoBuzz.ts  Leaf rule — unconditional fallback
-├── classify.ts      Orchestrator — composes all four leaf rules
-└── index.ts         Barrel export — public API surface
+├── fizz.ts          Module feuille — divisibilité par 3
+├── buzz.ts          Module feuille — divisibilité par 5
+├── fizzBuzz.ts      Module feuille — divisibilité par 3 et par 5
+├── noFizzNoBuzz.ts  Module feuille — repli inconditionnel
+├── classify.ts      Orchestrateur — compose les quatre modules feuilles
+└── index.ts         Barrel export — surface de l'API publique
 ```
 
-Each leaf rule (`fizz`, `buzz`, `fizzBuzz`, `noFizzNoBuzz`) is a self-contained module that:
-- Declares a named constant for its divisor(s)
-- Exports a single pure function
-- Has no imports from other project files
+Chaque module feuille (`fizz`, `buzz`, `fizzBuzz`, `noFizzNoBuzz`) est autonome :
+- Déclare une constante nommée pour son ou ses diviseurs
+- Exporte une seule fonction pure
+- Ne contient aucun import vers d'autres fichiers du projet
 
-`classify.ts` is the only module that imports from other project files. It is the sole orchestrator.
+`classify.ts` est le seul module qui importe depuis d'autres fichiers du projet. C'est l'unique orchestrateur.
 
-`index.ts` re-exports all five functions and is the only file consumers should import from.
+`index.ts` ré-exporte les cinq fonctions et est le seul fichier depuis lequel les consommateurs doivent importer.
 
 ---
 
-## Dependency Graph
+## Graphe de dépendances
 
 ```
 index.ts
-├── fizz.ts           (no internal imports)
-├── buzz.ts           (no internal imports)
-├── fizzBuzz.ts       (no internal imports)
-├── noFizzNoBuzz.ts   (no internal imports)
+├── fizz.ts           (aucun import interne)
+├── buzz.ts           (aucun import interne)
+├── fizzBuzz.ts       (aucun import interne)
+├── noFizzNoBuzz.ts   (aucun import interne)
 └── classify.ts
     ├── fizz.ts
     ├── buzz.ts
@@ -67,73 +67,73 @@ index.ts
     └── noFizzNoBuzz.ts
 ```
 
-Leaf modules have zero internal dependencies. The dependency flow is strictly one-directional: `classify` → leaf modules. There are no circular dependencies.
+Les modules feuilles n'ont aucune dépendance interne. Le flux de dépendances est strictement unidirectionnel : `classify` → modules feuilles. Il n'existe aucune dépendance circulaire.
 
 ---
 
-## Classification Flow
+## Flux de classification
 
 ```
-Input: integer n
+Entrée : entier n
          │
          ▼
-  n % 3 === 0 AND n % 5 === 0 ?
-  ├── YES → fizzBuzz(n) → "FizzBuzz"  ◄ Priority 1
-  └── NO
+  n % 3 === 0 ET n % 5 === 0 ?
+  ├── OUI → fizzBuzz(n) → "FizzBuzz"  ◄ Priorité 1
+  └── NON
          │
          ▼
   n % 3 === 0 ?
-  ├── YES → fizz(n) → "Fizz"          ◄ Priority 2
-  └── NO
+  ├── OUI → fizz(n) → "Fizz"          ◄ Priorité 2
+  └── NON
          │
          ▼
   n % 5 === 0 ?
-  ├── YES → buzz(n) → "Buzz"          ◄ Priority 3
-  └── NO
+  ├── OUI → buzz(n) → "Buzz"          ◄ Priorité 3
+  └── NON
          │
          ▼
-  noFizzNoBuzz(n) → String(n)         ◄ Priority 4 (fallback)
+  noFizzNoBuzz(n) → String(n)         ◄ Priorité 4 (repli)
 ```
 
-Every path through the classifier terminates with exactly one string output.
+Chaque chemin à travers le classificateur se termine par exactement une chaîne de sortie.
 
 ---
 
-## Pure Functional Pattern
+## Pattern fonctionnel pur
 
-All five exported functions are pure functions:
+Les cinq fonctions exportées sont des fonctions pures :
 
-- **No side effects** — no I/O, no logging, no mutation of external state.
-- **No shared state** — no module-level mutable variables.
-- **Referential transparency** — a call can be replaced by its return value without changing program behaviour.
+- **Pas d'effets de bord** — pas d'entrées/sorties, pas de journalisation, pas de mutation d'état externe.
+- **Pas d'état partagé** — pas de variables mutables au niveau du module.
+- **Transparence référentielle** — un appel peut être remplacé par sa valeur de retour sans modifier le comportement du programme.
 
-Consequences of this design:
+Conséquences de cette conception :
 
-| Property | Benefit |
-|----------|---------|
-| Testability | Each function is testable in isolation without mocks or setup |
-| Composability | Functions can be freely combined |
-| Predictability | No hidden state can affect output |
-| Performance | O(1) time, O(1) space — at most 3 modulo operations per classification |
-
----
-
-## Priority & Short-Circuit Evaluation
-
-`classify` uses sequential `if` statements with early returns. This guarantees:
-
-1. The FizzBuzz check is always evaluated first.
-2. The Fizz check is reached only if the FizzBuzz check fails.
-3. The Buzz check is reached only if both previous checks fail.
-4. The fallback is reached only if all three checks fail.
-
-No combination of inputs can trigger more than one return statement. This eliminates any ambiguity about which rule wins when multiple conditions are true (e.g. multiples of 15).
+| Propriété | Bénéfice |
+|-----------|---------|
+| Testabilité | Chaque fonction est testable de manière isolée, sans mock ni setup |
+| Composabilité | Les fonctions peuvent être librement combinées |
+| Prévisibilité | Aucun état caché ne peut affecter la sortie |
+| Performance | O(1) en temps, O(1) en espace — au plus 3 opérations modulo par classification |
 
 ---
 
-## Barrel Export Pattern
+## Priorité et évaluation en court-circuit
 
-`src/index.ts` re-exports all functions as named exports:
+`classify` utilise des instructions `if` séquentielles avec des retours anticipés. Cela garantit :
+
+1. La vérification FizzBuzz est toujours évaluée en premier.
+2. La vérification Fizz n'est atteinte que si la vérification FizzBuzz échoue.
+3. La vérification Buzz n'est atteinte que si les deux vérifications précédentes échouent.
+4. Le repli n'est atteint que si les trois vérifications échouent.
+
+Aucune combinaison d'entrées ne peut déclencher plus d'une instruction `return`. Cela élimine toute ambiguïté sur la règle qui l'emporte lorsque plusieurs conditions sont vraies (ex. les multiples de 15).
+
+---
+
+## Pattern barrel export
+
+`src/index.ts` ré-exporte toutes les fonctions en tant qu'exports nommés :
 
 ```typescript
 export { fizz }          from './fizz';
@@ -143,79 +143,79 @@ export { noFizzNoBuzz }  from './noFizzNoBuzz';
 export { classify }      from './classify';
 ```
 
-Benefits:
+Avantages :
 
-- Consumers import from a single entry point (`./src/index` or `./dist/index`).
-- Internal file organisation can change without breaking the public API.
-- Tree-shaking tools can still eliminate unused functions because the exports are named.
+- Les consommateurs importent depuis un seul point d'entrée (`./src/index` ou `./dist/index`).
+- L'organisation interne des fichiers peut évoluer sans casser l'API publique.
+- Les outils de tree-shaking peuvent quand même éliminer les fonctions non utilisées car les exports sont nommés.
 
 ---
 
-## Test Architecture
+## Architecture des tests
 
-Test files mirror the source structure:
+Les fichiers de test reflètent la structure des sources :
 
 ```
 tests/
-├── fizz.test.ts           mirrors src/fizz.ts
-├── buzz.test.ts           mirrors src/buzz.ts
-├── fizzBuzz.test.ts       mirrors src/fizzBuzz.ts
-├── noFizzNoBuzz.test.ts   mirrors src/noFizzNoBuzz.ts
-└── classify.test.ts       mirrors src/classify.ts
+├── fizz.test.ts           miroir de src/fizz.ts
+├── buzz.test.ts           miroir de src/buzz.ts
+├── fizzBuzz.test.ts       miroir de src/fizzBuzz.ts
+├── noFizzNoBuzz.test.ts   miroir de src/noFizzNoBuzz.ts
+└── classify.test.ts       miroir de src/classify.ts
 ```
 
-Each test file follows the pattern:
+Chaque fichier de test suit le pattern :
 
 ```
-describe('<functionName>')
-  describe('<requirement group>')
-    it('<acceptance criterion>')   ← one test per criterion
+describe('<nomDeLaFonction>')
+  describe('<groupe de critères>')
+    it('<critère d'acceptation>')   ← un test par critère
 ```
 
-**Coverage strategy:**
+**Stratégie de couverture :**
 
-| Scenario | Coverage |
-|----------|----------|
-| Positive multiples of the divisor | Tested |
-| Positive non-multiples | Tested |
-| Zero | Tested as a special case |
-| Negative multiples | Tested |
-| Negative non-multiples | Tested |
+| Scénario | Couverture |
+|----------|------------|
+| Multiples positifs du diviseur | Testé |
+| Non-multiples positifs | Testé |
+| Zéro | Testé comme cas particulier |
+| Multiples négatifs | Testé |
+| Non-multiples négatifs | Testé |
 
-Total: **54 tests** across 5 suites, all passing.
+Total : **54 tests** répartis sur 5 suites, tous passants.
 
 ---
 
-## Build Pipeline
+## Pipeline de build
 
 ```
-TypeScript source (src/*.ts)
+Sources TypeScript (src/*.ts)
         │
         │  tsc (tsconfig.json)
         ▼
-Compiled output (dist/*.js + dist/*.d.ts)
+Sortie compilée (dist/*.js + dist/*.d.ts)
 ```
 
-**tsconfig.json highlights:**
+**Points clés de tsconfig.json :**
 
-| Option | Value | Reason |
-|--------|-------|--------|
-| `strict` | `true` | Maximum static type safety |
-| `target` | `ES2020` | Modern syntax, Node.js LTS compatible |
-| `module` | `CommonJS` | Required for Jest + ts-jest |
-| `rootDir` | `src` | Keeps dist/ clean |
-| `outDir` | `dist` | Separates source from output |
+| Option | Valeur | Raison |
+|--------|--------|--------|
+| `strict` | `true` | Sécurité de type statique maximale |
+| `target` | `ES2020` | Syntaxe moderne, compatible Node.js LTS |
+| `module` | `CommonJS` | Requis pour Jest + ts-jest |
+| `rootDir` | `src` | Maintient dist/ propre |
+| `outDir` | `dist` | Sépare les sources de la sortie compilée |
 
-Tests are excluded from compilation (`"exclude": ["tests"]`). They are run directly via `ts-jest`, which transpiles on the fly.
+Les tests sont exclus de la compilation (`"exclude": ["tests"]`). Ils sont exécutés directement via `ts-jest`, qui transpile à la volée.
 
 ---
 
-## Constraints
+## Contraintes
 
-| Constraint | Rationale |
-|------------|-----------|
-| Integer-only input | FizzBuzz is defined for integers; no float handling is implemented |
-| No runtime dependencies | Keeps the library portable and dependency-free |
-| CommonJS module format | Required for Jest compatibility with the current configuration |
-| Maximum 2 nesting levels | Keeps functions readable and avoids deep conditional trees |
-| Max ~50 lines per file | Enforces single-responsibility and discourages feature creep |
+| Contrainte | Justification |
+|------------|---------------|
+| Entrée entiers uniquement | FizzBuzz est défini pour les entiers ; aucune gestion des flottants n'est implémentée |
+| Pas de dépendances d'exécution | Maintient la bibliothèque portable et sans dépendances |
+| Format de module CommonJS | Requis pour la compatibilité avec Jest dans la configuration actuelle |
+| Maximum 2 niveaux d'imbrication | Maintient les fonctions lisibles et évite les arbres conditionnels profonds |
+| Max ~50 lignes par fichier | Applique la responsabilité unique et décourage l'accumulation de fonctionnalités |
