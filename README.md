@@ -36,6 +36,16 @@ classify(0)    // "FizzBuzz"  (0 is divisible by both)
 classify(-15)  // "FizzBuzz"
 classify(-7)   // "-7"
 ```
+### Use fbSample.js
+```bash
+node fbSample.js
+//Should print
+//FizzBuzz
+//Fizz
+//Buzz
+//1
+```
+
 
 ### 2. Classic FizzBuzz from 1 to 100
 
