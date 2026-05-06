@@ -14,24 +14,79 @@ A modular TypeScript implementation of the classic FizzBuzz kata, built using th
 ## Installation
 
 ```bash
+git clone https://github.com/gmokolomboka/sddsample.git
+cd sddsample
 npm install
 ```
 
 ## Usage
 
+### 1. Classify a single number
+
+Use `classify` — the main entry point. It applies all four rules in the correct priority order and returns exactly one result for any integer.
+
 ```typescript
-import { classify, fizz, buzz, fizzBuzz, noFizzNoBuzz } from './src/index'
+import { classify } from './src/index'
 
-classify(15)  // "FizzBuzz"
-classify(3)   // "Fizz"
-classify(5)   // "Buzz"
-classify(7)   // "7"
+classify(15)   // "FizzBuzz"  (divisible by 3 and 5)
+classify(9)    // "Fizz"      (divisible by 3)
+classify(10)   // "Buzz"      (divisible by 5)
+classify(7)    // "7"         (neither)
+classify(0)    // "FizzBuzz"  (0 is divisible by both)
+classify(-15)  // "FizzBuzz"
+classify(-7)   // "-7"
+```
 
-// Individual rules
-fizz(9)           // "Fizz"
-buzz(10)          // "Buzz"
-fizzBuzz(30)      // "FizzBuzz"
-noFizzNoBuzz(11)  // "11"
+### 2. Classic FizzBuzz from 1 to 100
+
+```typescript
+import { classify } from './src/index'
+
+for (let i = 1; i <= 100; i++) {
+  console.log(classify(i))
+}
+// 1, 2, Fizz, 4, Buzz, Fizz, 7, 8, Fizz, Buzz,
+// 11, Fizz, 13, 14, FizzBuzz, 16, ...
+```
+
+### 3. Use individual rule functions
+
+Each rule is also exported independently if you need to apply a single condition:
+
+```typescript
+import { fizz, buzz, fizzBuzz, noFizzNoBuzz } from './src/index'
+
+fizz(3)            // "Fizz"
+fizz(4)            // "4"
+
+buzz(5)            // "Buzz"
+buzz(4)            // "4"
+
+fizzBuzz(15)       // "FizzBuzz"
+fizzBuzz(3)        // "3"  (not divisible by both)
+
+noFizzNoBuzz(7)    // "7"
+noFizzNoBuzz(0)    // "0"
+```
+
+### 4. Use from compiled JavaScript (no TypeScript required)
+
+The compiled output is available in `dist/`:
+
+```javascript
+const { classify } = require('./dist/index')
+
+console.log(classify(15))  // FizzBuzz
+console.log(classify(3))   // Fizz
+console.log(classify(5))   // Buzz
+console.log(classify(1))   // 1
+```
+
+### 5. Build from source
+
+```bash
+npm run build   # compiles TypeScript → dist/
+npm test        # runs 54 unit tests
 ```
 
 ## Tests
