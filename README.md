@@ -1,6 +1,6 @@
 # FizzBuzz — TypeScript Library
 
-A modular TypeScript implementation of the classic FizzBuzz kata, built using the **spec-driven development** workflow from [ia-speckit](https://github.com/gmokolomboka).
+A modular TypeScript implementation of the classic FizzBuzz kata, built using the **spec-driven development** workflow from [Claude Code Spec Workflow](https://github.com/Pimzino/claude-code-spec-workflow).
 
 ## Rules
 
@@ -126,7 +126,7 @@ tests/
 
 ## Spec-Driven Development
 
-This project was built using the `ia-speckit` spec-driven workflow. Each feature went through three phases before any code was written:
+This project was built using the [Claude Code Spec Workflow](https://github.com/Pimzino/claude-code-spec-workflow). Each feature went through three phases before any code was written:
 
 1. **Requirements** — user stories and acceptance criteria (EARS format)
 2. **Design** — architecture, interfaces, and testing strategy
