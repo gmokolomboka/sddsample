@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.classify = exports.noFizzNoBuzz = exports.fizzBuzz = exports.buzz = exports.fizz = void 0;
+var fizz_1 = require("./fizz");
+Object.defineProperty(exports, "fizz", { enumerable: true, get: function () { return fizz_1.fizz; } });
+var buzz_1 = require("./buzz");
+Object.defineProperty(exports, "buzz", { enumerable: true, get: function () { return buzz_1.buzz; } });
+var fizzBuzz_1 = require("./fizzBuzz");
+Object.defineProperty(exports, "fizzBuzz", { enumerable: true, get: function () { return fizzBuzz_1.fizzBuzz; } });
+var noFizzNoBuzz_1 = require("./noFizzNoBuzz");
+Object.defineProperty(exports, "noFizzNoBuzz", { enumerable: true, get: function () { return noFizzNoBuzz_1.noFizzNoBuzz; } });
+var classify_1 = require("./classify");
+Object.defineProperty(exports, "classify", { enumerable: true, get: function () { return classify_1.classify; } });
